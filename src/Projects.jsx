@@ -6,6 +6,7 @@ import projectImg3 from "./assets/uber_choropleth.png";
 import projectImg4 from "./assets/wordweave-preview.png";
 import projectImg6 from "./assets/stitchbydisha.png";
 import projectImg7 from "./assets/plant-disease.png";
+import projectImg8 from "./assets/projectImg8.png";
 
 // Order matters: strongest / most role-relevant first. The first item is shown as the featured card.
 // links: first link is the primary button, the rest are secondary. Use label "GitHub" to get the GitHub icon.
@@ -13,12 +14,12 @@ const projectDetails = [
   {
     title: "WordWeave",
     description:
-      "A blogging platform where users can sign up, write, edit and delete posts, mark them public or private, and search across blogs. Built with Node.js, Express and MongoDB.",
-    date: "July 2025",
-    tools: ["Node.js", "Express", "MongoDB", "EJS"], // update to React after the MERN conversion
+      "A full-stack MERN blogging platform: sign up, write, edit and delete posts, mark them public or private (enforced on the server), and search across blogs. React frontend, Express/Mongoose REST API, session-based auth and 21 automated API tests, deployed on Render with MongoDB Atlas.",
+    date: "May 2026 - Nov 2026",
+    tools: ["React", "Node.js", "Express", "MongoDB", "Tailwind", "Jest"],
     links: [
+      { label: "Live demo", href: "https://wordweave-2yk8.onrender.com" },
       { label: "GitHub", href: "https://github.com/dish982/WordWeave" },
-      // { label: "Live demo", href: "https://your-render-url.onrender.com" }, // add after deploy
     ],
     image: projectImg4,
   },
@@ -49,6 +50,15 @@ const projectDetails = [
       },
     ],
     image: projectImg3,
+  },
+    {
+    title: "Cross-Stitch Business Database",
+    description:
+      "A normalized 14-table MySQL schema for a cross-stitch shop, with keys and constraints, joins, group by/having, subqueries, a view and a trigger that updates stock automatically.",
+    date: "2025",
+    tools: ["MySQL", "SQL"],
+    links: [{ label: "GitHub", href: "https://github.com/dish982/cross-stitch-dbms" }],
+    image: projectImg8,
   },
   {
     title: "Scentivia Perfumes",

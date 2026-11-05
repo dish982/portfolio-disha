@@ -37,7 +37,7 @@ function MainPortfolio() {
         <p className="text-md md:text-lg text-ink leading-relaxed">
           I've worked with{" "}
           <span className="font-semibold text-accent italic">
-            Node.js, Express, and MongoDB
+            React.js, Node.js, Express, and MongoDB
           </span>{" "}
           to build APIs and backend systems across multiple projects, focusing
           on clean structure and functionality.
@@ -85,7 +85,7 @@ function MainPortfolio() {
           </p>
           <ul className="text-sm text-ink mt-2 space-y-1 list-disc pl-5 marker:text-accent">
             <li>Bookstore API (Node.js, Express)</li>
-            <li>Blogging platform (Node.js, Express, MongoDB)</li>
+            <li>WordWeave: MERN blogging platform (React, Express, MongoDB)</li>
             <li>Task Manager (Frontend + local storage)</li>
             <li>Shopify e-commerce store</li>
             <li>Data analysis on large datasets (~200K records)</li>
