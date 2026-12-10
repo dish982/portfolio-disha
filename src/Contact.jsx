@@ -6,7 +6,8 @@ import { Turnstile } from '@marsidev/react-turnstile';
 const socialLinks = [
   { name: 'GitHub', url: 'https://github.com/dish982'},
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/dishaj9' },
-  { name: 'Instagram', url: 'https://instagram.com/diish._'},
+//   { name: 'Instagram', url: 'https://instagram.com/diish._'},
+  { name: 'Instagram', url: 'https://instagram.com/nritya.disha'},
   { name: 'Resume', url: 'https://drive.google.com/file/d/1-4uLKGTl-a_h7ED8-9OMqkMtNM7GYdBs/view?usp=sharing' }
 ];
       
@@ -85,8 +86,9 @@ const handleSubmit = async (e) => {
     return(
         <>
     <div id="contact" className="">
-        <motion.section initial={{opacity: 0, y:60 }} whileInView={{opacity:1, y:0}} transition={{duration: 0.6}}  className='max-w-6xl mx-auto bg-white rounded-3xl shadow-xl mb-20 px-5 mt-30'>
-        <section className="w-full h-auto bg-white p-5 md:px-10 md:py-20">
+        {/* card look (bg / rounded / shadow) only from md up; on phones the content sits directly on the page */}
+        <motion.section initial={{opacity: 0, y:60 }} whileInView={{opacity:1, y:0}} transition={{duration: 0.6}}  className='max-w-6xl mx-auto md:bg-white md:rounded-3xl md:shadow-xl mb-20 px-5 mt-30'>
+        <section className="w-full h-auto md:bg-white py-5 md:px-10 md:py-20">
             <span className=" font-bold text-sm uppercase">Contact</span><br/>
             {/* <span className="font-serif text-5xl text-dark-bg hidden md:block">Contact Me</span> */}
             <div>
@@ -95,7 +97,7 @@ const handleSubmit = async (e) => {
 
             {/* main grid */}
             
-            <div className="max-w-6xl w-full mx-auto p-2 flex flex-col md:flex-row gap-10">
+            <div className="max-w-6xl w-full mx-auto py-2 md:p-2 flex flex-col md:flex-row gap-10">
 
                 <div className="md:w-[35%] flex flex-col">
                       <div className="space-y-6">

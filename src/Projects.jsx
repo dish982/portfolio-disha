@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion } from 'framer-motion'
 import { SiGithub } from "@icons-pack/react-simple-icons";
 import { ArrowUpRight } from "lucide-react";
 import projectImg2 from "./assets/projectImg2.png";
@@ -7,6 +7,7 @@ import projectImg4 from "./assets/wordweave-preview.png";
 import projectImg6 from "./assets/stitchbydisha.png";
 import projectImg7 from "./assets/plant-disease.png";
 import projectImg8 from "./assets/projectImg8.png";
+import StickyHorizontal from "./components/StickyHorizontal";
 
 // Order matters: strongest / most role-relevant first. The first item is shown as the featured card.
 // links: first link is the primary button, the rest are secondary. Use label "GitHub" to get the GitHub icon.
@@ -51,7 +52,7 @@ const projectDetails = [
     ],
     image: projectImg3,
   },
-    {
+  {
     title: "Cross-Stitch Business Database",
     description:
       "A normalized 14-table MySQL schema for a cross-stitch shop, with keys and constraints, joins, group by/having, subqueries, a view and a trigger that updates stock automatically.",
@@ -125,74 +126,49 @@ function ToolPills({ tools }) {
 }
 
 function Projects() {
-  const [featured, ...rest] = projectDetails;
-
   return (
-    <div id="projects" className="min-h-screen">
-      <motion.section
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-6xl mx-auto bg-surface rounded-3xl shadow-xl mb-20 px-5 mt-30"
-      >
-        <section className="pt-5 pb-8 md:p-10">
-          <span className="font-bold text-xs uppercase tracking-widest text-sage-ink">
-            My Projects
-          </span>
-          <p className="text-ink-muted mt-2 mb-8">
-            Full-stack apps, data work and client projects I've built.
-          </p>
+    <div id="projects">
+      <div className="max-w-6xl mx-auto px-5 pt-16 pb-6">
+        <span className="font-bold text-xs uppercase tracking-widest text-sage-ink">My Projects</span>
+        {/* parent triggers (it never moves, so it can be seen); child slides up inside the clip */}
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.5 }}
+          className="overflow-hidden pb-3"
+        >
+          <motion.h2
+            variants={{ hidden: { y: "110%" }, show: { y: 0 } }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="text-heading font-black tracking-tighter leading-[1.05] text-4xl sm:text-6xl md:text-8xl mt-2"
+          >
+            Things I've built.
+          </motion.h2>
+        </motion.div>
+        <p className="text-ink-muted mt-3">Full-stack apps, data work and client projects.</p>
+      </div>
 
-          {/* featured project: image beside content on desktop */}
-          <article className="grid md:grid-cols-2 bg-cream border border-line rounded-3xl overflow-hidden shadow-sm mb-6">
-            <div className="h-56 md:h-auto bg-oat-milk">
-              <img
-                src={featured.image}
-                alt={featured.title}
-                className="w-full h-full object-cover"
-              />
+      <StickyHorizontal>
+        {projectDetails.map((project) => (
+          <article
+            key={project.title}
+            className="w-[300px] md:w-[420px] shrink-0 flex flex-col bg-cream border border-line rounded-3xl overflow-hidden shadow-sm"
+          >
+            <div className="h-44 md:h-52 bg-oat-milk">
+              <img src={project.image} alt={project.title} className="w-full h-full object-cover object-top" />
             </div>
-            <div className="p-6 md:p-8 flex flex-col gap-4">
+            <div className="p-5 flex flex-col gap-3 flex-1">
               <div>
-                <h3 className="text-3xl text-heading">{featured.title}</h3>
-                <span className="text-ink-muted text-sm">{featured.date}</span>
+                <h3 className="text-xl md:text-2xl text-heading">{project.title}</h3>
+                <span className="text-ink-muted text-sm">{project.date}</span>
               </div>
-              <p className="text-ink text-sm md:text-base leading-relaxed">
-                {featured.description}
-              </p>
-              <ToolPills tools={featured.tools} />
-              <LinkButtons links={featured.links} />
+              <p className="text-ink text-sm leading-relaxed">{project.description}</p>
+              <ToolPills tools={project.tools} />
+              <LinkButtons links={project.links} />
             </div>
           </article>
-
-          {/* remaining projects: 2-column grid, one column on mobile */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {rest.map((project) => (
-              <article
-                key={project.title}
-                className="flex flex-col bg-cream border border-line rounded-3xl overflow-hidden shadow-sm"
-              >
-                <div className="h-48 bg-oat-milk">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="p-6 flex flex-col gap-3 flex-1">
-                  <div>
-                    <h3 className="text-2xl text-heading">{project.title}</h3>
-                    <span className="text-ink-muted text-sm">{project.date}</span>
-                  </div>
-                  <p className="text-ink text-sm leading-relaxed">{project.description}</p>
-                  <ToolPills tools={project.tools} />
-                  <LinkButtons links={project.links} />
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      </motion.section>
+        ))}
+      </StickyHorizontal>
     </div>
   );
 }
